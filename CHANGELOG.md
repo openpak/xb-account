@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.2 - 2026-11-29
+
+- Docs only (card #112): updated `docs/protocol.md` with the current `internal/svc5` route inventory (removing the stale note about `verifyvoucher`/`createowneracct` and documenting which remaining `/xuacs/` paths and presence variants stay HTTP 501 pending hardware/Berth capture).
+
 ## v0.3.1 - 2026-11-05
 
 - Sync also removes a leftover alias (data duplication card #131, phase 10b). The nightly check found one live user with two aliases, the second not equal to its core handle (written on 2026-10-18, before the sync existed, by an older rename path). An alias is the reservation of the gamertag a user holds now, so the extra one blocked a name nobody holds. `PruneStaleAliases` runs in step and after every rename, deletes only aliases other than the current one and only when the current one exists.

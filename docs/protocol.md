@@ -49,9 +49,26 @@ supplying the machine key: a console tool registers a pending enrolment through
 `xb-enroll` (SPIFFE `spiffe://openpak/xb-enroll`, two routes only), the website
 approves it for a core account (SPIFFE `xb-provisioner`), and the device is
 linked (ReserveLink/ActivateLink, XUID reserved, no gamertag yet). Subscription
-codes are issued by the website and consumed by `enrol.CompleteSignup`. Routes,
-states, limits and error codes: internal research notes.
-The service-5 wire handling for verifyvoucher/createowneracct is not implemented.
+codes are issued by the website and consumed by `enrol.CompleteSignup` via `internal/svc5`
+(`verifyvoucher`, `verifyvouchergetoffer`, `createowneracct`). Routes, states, limits and
+error codes: internal research notes.
+
+## Service 5 (`/xuacs/`) and Presence (`/xpnfront/xpresence.srf`)
+
+Implemented in `internal/svc5`:
+- Signup (`signup.go`, `svc5.go`): `/xuacs/reservename.ashx`, `/xuacs/verifyvoucher.ashx`,
+  `/xuacs/verifyvouchergetoffer.ashx`, `/xuacs/createowneracct.ashx`.
+- Account management (`manage.go`): `/xuacs/getsubscriptionstatus.ashx`, `/xuacs/troubleshootaccount.ashx`,
+  `/xuacs/verifybillingpin.ashx`, `/xuacs/getpaymentinfo.ashx`, `/xuacs/setpaymentinfo.ashx` (honest `0x80154003`),
+  `/xuacs/setusersettings.ashx`, `/xuacs/setuserpin.ashx`, `/xuacs/changegamertag.ashx` (honest `0x8015400a`, web-only),
+  `/xuacs/restoreaccount.ashx` (honest `0x80154006`, web-only).
+- Presence (`presence.go`): `/xpnfront/xpresence.srf` (`Alive` and `Alive2`; `Alive` with non-zero nickname/title-data
+  lengths or other message types stay 501 until observed on hardware/Berth).
+
+Remaining `/xuacs/*.ashx` paths intentionally return HTTP 501 until wire-captured from a real console or Berth
+(billing/subscription/child-account/TOU flows never observed in OpenPak runs): `getlockoutinfo`, `accepttou`,
+`clearsubscriptions`, `setuseraccountstatus`, `EnumerateEligible`, `createuseracct`, `RenewSubscription`,
+`getpostalcode` (and `setuserpin` when no user-key ring is configured).
 
 ## Verification
 
