@@ -19,5 +19,5 @@ require (
 
 require (
 	github.com/jackc/pgx/v5 v5.11.0
-	github.com/openpak/xb-common v0.1.0
+	github.com/openpak/xb-common v0.2.0
 )
